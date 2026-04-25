@@ -7,7 +7,7 @@ export default function ProfilePage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
   useEffect(() => {
     const token = localStorage.getItem("customerToken");
     const data = localStorage.getItem("customerData");
@@ -21,7 +21,7 @@ export default function ProfilePage() {
 
     const fetchMyOrders = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/customer/orders", {
+        const res = await fetch(`${API_URL}/api/orders`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         const orderData = await res.json();

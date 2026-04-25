@@ -17,7 +17,7 @@ export default function AdminDashboard() {
     description: "",
   });
   const router = useRouter(); // Make sure to import useRouter from next/navigation
-
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
   useEffect(() => {
     const token = localStorage.getItem("adminToken");
     if (!token) {
@@ -28,7 +28,7 @@ export default function AdminDashboard() {
     const fetchDashboardData = async () => {
       try {
         // 1. Fetch Orders (Secure)
-        const ordersRes = await fetch("http://localhost:5000/api/orders", {
+        const ordersRes = await fetch(`${API_URL}/api/orders`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -42,7 +42,7 @@ export default function AdminDashboard() {
         setOrders(ordersData);
 
         // 2. Fetch Products (Public)
-        const productsRes = await fetch("http://localhost:5000/api/products");
+        const productsRes = await fetch(`${API_URL}/api/products`);
         const productsData = await productsRes.json();
         setProducts(productsData);
 

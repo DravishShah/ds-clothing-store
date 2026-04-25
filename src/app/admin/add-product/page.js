@@ -62,8 +62,10 @@ export default function AddProductPage() {
     submitData.append("description", formData.description);
     submitData.append("image", imageFile);
 
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
     try {
-      const response = await fetch("http://localhost:5000/api/products", {
+      const response = await fetch(`${API_URL}/api/products`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
