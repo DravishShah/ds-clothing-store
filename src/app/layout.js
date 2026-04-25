@@ -1,4 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import { CartProvider } from "./context/CartContext";
+import { Toaster } from "react-hot-toast";
+import Navbar from "./components/Navbar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,7 +25,16 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-gray-50 text-gray-900 antialiased "
+      >
+        <CartProvider>
+          <Toaster position="bottom-center" />
+          <Navbar />
+          <main>{children}</main>
+        </CartProvider>
+      </body>
     </html>
   );
 }
